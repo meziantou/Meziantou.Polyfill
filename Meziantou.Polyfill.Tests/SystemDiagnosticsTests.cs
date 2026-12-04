@@ -112,6 +112,131 @@ public class SystemDiagnosticsTests
     }
 
     [Fact]
+    public async Task Process_WaitForExitAsync_AlreadyExited_DeliversRedirectedOutput()
+    {
+        const int LineCount = 100;
+        var psi = OperatingSystem.IsWindows()
+            ? new ProcessStartInfo("cmd.exe", $"/c for /l %i in (1,1,{LineCount}) do @echo %i")
+            : new ProcessStartInfo("/bin/sh", $"-c \"seq 1 {LineCount}\"");
+        psi.UseShellExecute = false;
+        psi.CreateNoWindow = true;
+        psi.RedirectStandardOutput = true;
+
+        // The handler holds the output back until the wait has started
+        using var release = new ManualResetEventSlim();
+        var lines = 0;
+        var endOfOutput = false;
+        using var process = new Process { StartInfo = psi };
+        process.OutputDataReceived += (_, e) =>
+        {
+            release.Wait();
+            if (e.Data is null)
+            {
+                Volatile.Write(ref endOfOutput, true);
+            }
+            else
+            {
+                Interlocked.Increment(ref lines);
+            }
+        };
+
+        process.Start();
+        process.BeginOutputReadLine();
+        try
+        {
+            while (!process.HasExited)
+            {
+                await Task.Delay(10);
+            }
+
+            _ = Task.Delay(200).ContinueWith(_ => release.Set(), TaskScheduler.Default);
+            await process.WaitForExitAsync();
+
+            Assert.Equal(LineCount, Volatile.Read(ref lines));
+            Assert.True(Volatile.Read(ref endOfOutput));
+        }
+        finally
+        {
+            release.Set();
+            process.WaitForExit();
+        }
+    }
+
+    [Fact]
+    public async Task Process_WaitForExitAsync_CanceledWhileOutputIsStillOpen()
+    {
+        // The grandchild keeps the redirected output open after the process exits
+        var psi = OperatingSystem.IsWindows()
+            ? new ProcessStartInfo("cmd.exe", "/c start /b ping -n 6 127.0.0.1")
+            : new ProcessStartInfo("/bin/sh", "-c \"sleep 5 &\"");
+        psi.UseShellExecute = false;
+        psi.CreateNoWindow = true;
+        psi.RedirectStandardOutput = true;
+
+        using var cts = new CancellationTokenSource();
+        using var process = new Process { StartInfo = psi, EnableRaisingEvents = true };
+        process.OutputDataReceived += (_, _) => { };
+        process.Exited += (_, _) => cts.CancelAfter(100);
+
+        process.Start();
+        process.BeginOutputReadLine();
+        var stopwatch = Stopwatch.StartNew();
+
+        var ex = await Assert.ThrowsAsync<TaskCanceledException>(async () => await process.WaitForExitAsync(cts.Token));
+        Assert.Equal(cts.Token, ex.CancellationToken);
+        Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(4), $"The wait took {stopwatch.Elapsed} to be canceled.");
+    }
+
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public async Task Process_WaitForExitAsync_AlreadyExited_CanceledToken_Completes(bool readOutputAsynchronously, bool waitForExitSynchronously)
+    {
+        var psi = OperatingSystem.IsWindows()
+            ? new ProcessStartInfo("cmd.exe", "/c echo done")
+            : new ProcessStartInfo("/bin/sh", "-c \"echo done\"");
+        psi.UseShellExecute = false;
+        psi.CreateNoWindow = true;
+        psi.RedirectStandardOutput = readOutputAsynchronously;
+
+        using var endOfOutput = new ManualResetEventSlim(initialState: !readOutputAsynchronously);
+        using var process = new Process { StartInfo = psi };
+        process.OutputDataReceived += (_, e) =>
+        {
+            if (e.Data is null)
+            {
+                endOfOutput.Set();
+            }
+        };
+
+        process.Start();
+        if (readOutputAsynchronously)
+        {
+            process.BeginOutputReadLine();
+        }
+
+        // Nothing is left to drain once the output has ended and the process has exited
+        if (waitForExitSynchronously)
+        {
+            process.WaitForExit();
+        }
+
+        endOfOutput.Wait();
+        while (!process.HasExited)
+        {
+            await Task.Delay(10);
+        }
+
+        using var cts = new CancellationTokenSource();
+        cts.Cancel();
+        for (var i = 0; i < 10; i++)
+        {
+            await process.WaitForExitAsync(cts.Token);
+        }
+    }
+
+    [Fact]
     public void UnreachableException_DefaultConstructor()
     {
         var exception = new UnreachableException();
