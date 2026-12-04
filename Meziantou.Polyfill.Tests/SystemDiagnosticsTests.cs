@@ -187,6 +187,55 @@ public class SystemDiagnosticsTests
         Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(4), $"The wait took {stopwatch.Elapsed} to be canceled.");
     }
 
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public async Task Process_WaitForExitAsync_AlreadyExited_CanceledToken_Completes(bool readOutputAsynchronously, bool waitForExitSynchronously)
+    {
+        var psi = OperatingSystem.IsWindows()
+            ? new ProcessStartInfo("cmd.exe", "/c echo done")
+            : new ProcessStartInfo("/bin/sh", "-c \"echo done\"");
+        psi.UseShellExecute = false;
+        psi.CreateNoWindow = true;
+        psi.RedirectStandardOutput = readOutputAsynchronously;
+
+        using var endOfOutput = new ManualResetEventSlim(initialState: !readOutputAsynchronously);
+        using var process = new Process { StartInfo = psi };
+        process.OutputDataReceived += (_, e) =>
+        {
+            if (e.Data is null)
+            {
+                endOfOutput.Set();
+            }
+        };
+
+        process.Start();
+        if (readOutputAsynchronously)
+        {
+            process.BeginOutputReadLine();
+        }
+
+        // Nothing is left to drain once the output has ended and the process has exited
+        if (waitForExitSynchronously)
+        {
+            process.WaitForExit();
+        }
+
+        endOfOutput.Wait();
+        while (!process.HasExited)
+        {
+            await Task.Delay(10);
+        }
+
+        using var cts = new CancellationTokenSource();
+        cts.Cancel();
+        for (var i = 0; i < 10; i++)
+        {
+            await process.WaitForExitAsync(cts.Token);
+        }
+    }
+
     [Fact]
     public void UnreachableException_DefaultConstructor()
     {

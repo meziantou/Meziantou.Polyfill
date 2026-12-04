@@ -1,5 +1,6 @@
 ﻿using System.Threading.Tasks;
 using System.Threading;
+using System.Reflection;
 using System.Diagnostics;
 using System;
 
@@ -87,10 +88,16 @@ static partial class PolyfillExtensions
             target.Exited -= Handler;
         }
 
-        // .NET Framework only reports the end of output through a blocking WaitForExit().
-        // A pool thread blocks on it, and the token can still cancel the wait.
+        // .NET Framework has no public way to await the end of output.
+        // A pool thread blocks in WaitForExit(), and the token can still cancel the wait.
         static async Task WaitUntilOutputEOF(Process target, CancellationToken cancellationToken)
         {
+            // Like .NET, finish at once when no output is left to read
+            if (!ProcessOutputReaders.HasPendingOutput(target))
+            {
+                return;
+            }
+
             var eof = new TaskCompletionSourceWithCancellation<bool>();
             _ = Task.Run(() => target.WaitForExit()).ContinueWith(
                 static (task, state) =>
@@ -111,6 +118,53 @@ static partial class PolyfillExtensions
                 TaskScheduler.Default);
             await eof.WaitWithCancellationAsync(cancellationToken).ConfigureAwait(false);
         }
+    }
+}
+
+file static class ProcessOutputReaders
+{
+    private const BindingFlags Flags = BindingFlags.Instance | BindingFlags.NonPublic;
+
+    // .NET Framework names the readers output and error, .NET uses _output and _error
+    private static readonly FieldInfo? OutputField = typeof(Process).GetField("output", Flags) ?? typeof(Process).GetField("_output", Flags);
+    private static readonly FieldInfo? ErrorField = typeof(Process).GetField("error", Flags) ?? typeof(Process).GetField("_error", Flags);
+
+    // .NET Framework sets eofEvent at the end of output, .NET completes its EOF task
+    private static readonly FieldInfo? EofEventField = OutputField?.FieldType.GetField("eofEvent", Flags);
+    private static readonly PropertyInfo? EofProperty = OutputField?.FieldType.GetProperty("EOF", Flags);
+
+    public static bool HasPendingOutput(Process process)
+    {
+        // Assume output is pending when the readers can't be found
+        if (OutputField is null || ErrorField is null || (EofEventField is null && EofProperty is null))
+        {
+            return true;
+        }
+
+        return IsPending(OutputField.GetValue(process)) || IsPending(ErrorField.GetValue(process));
+    }
+
+    private static bool IsPending(object? reader)
+    {
+        if (reader is null)
+        {
+            return false;
+        }
+
+        if (EofEventField is not null)
+        {
+            // WaitForExit() closes and clears the event once output has ended
+            try
+            {
+                return EofEventField.GetValue(reader) is ManualResetEvent eofEvent && !eofEvent.WaitOne(0);
+            }
+            catch (ObjectDisposedException)
+            {
+                return false;
+            }
+        }
+
+        return EofProperty?.GetValue(reader) is not Task { IsCompleted: true };
     }
 }
 
