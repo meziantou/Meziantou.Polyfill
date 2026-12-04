@@ -61,6 +61,8 @@ static partial class PolyfillExtensions
             // exception up to the user
             if (target.HasExited)
             {
+                // Wait until output streams have been drained
+                target.WaitForExit();
                 return;
             }
             throw;
@@ -70,20 +72,20 @@ static partial class PolyfillExtensions
         target.Exited += Handler;
         try
         {
-            if (target.HasExited)
+            // CASE 1.2 & CASE 3.2: Handle race where the process exits before registering the handler
+            if (!target.HasExited)
             {
-                // CASE 1.2 & CASE 3.2: Handle race where the process exits before registering the handler
-                return;
+                // CASE 1.1 & CASE 3.1: Process exits or is canceled here
+                await tcs.WaitWithCancellationAsync(cancellationToken).ConfigureAwait(false);
             }
-            // CASE 1.1 & CASE 3.1: Process exits or is canceled here
-            await tcs.WaitWithCancellationAsync(cancellationToken).ConfigureAwait(false);
+
+            // Wait until output streams have been drained
+            target.WaitForExit();
         }
         finally
         {
             target.Exited -= Handler;
         }
-
-        target.WaitForExit();
     }
 }
 

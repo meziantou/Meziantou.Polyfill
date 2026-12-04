@@ -112,6 +112,57 @@ public class SystemDiagnosticsTests
     }
 
     [Fact]
+    public async Task Process_WaitForExitAsync_AlreadyExited_DeliversRedirectedOutput()
+    {
+        const int LineCount = 100;
+        var psi = OperatingSystem.IsWindows()
+            ? new ProcessStartInfo("cmd.exe", $"/c for /l %i in (1,1,{LineCount}) do @echo %i")
+            : new ProcessStartInfo("/bin/sh", $"-c \"seq 1 {LineCount}\"");
+        psi.UseShellExecute = false;
+        psi.CreateNoWindow = true;
+        psi.RedirectStandardOutput = true;
+
+        // The handler holds the output back until the wait has started
+        using var release = new ManualResetEventSlim();
+        var lines = 0;
+        var endOfOutput = false;
+        using var process = new Process { StartInfo = psi };
+        process.OutputDataReceived += (_, e) =>
+        {
+            release.Wait();
+            if (e.Data is null)
+            {
+                Volatile.Write(ref endOfOutput, true);
+            }
+            else
+            {
+                Interlocked.Increment(ref lines);
+            }
+        };
+
+        process.Start();
+        process.BeginOutputReadLine();
+        try
+        {
+            while (!process.HasExited)
+            {
+                await Task.Delay(10);
+            }
+
+            _ = Task.Delay(200).ContinueWith(_ => release.Set(), TaskScheduler.Default);
+            await process.WaitForExitAsync();
+
+            Assert.Equal(LineCount, Volatile.Read(ref lines));
+            Assert.True(Volatile.Read(ref endOfOutput));
+        }
+        finally
+        {
+            release.Set();
+            process.WaitForExit();
+        }
+    }
+
+    [Fact]
     public void UnreachableException_DefaultConstructor()
     {
         var exception = new UnreachableException();
