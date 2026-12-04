@@ -163,6 +163,31 @@ public class SystemDiagnosticsTests
     }
 
     [Fact]
+    public async Task Process_WaitForExitAsync_CanceledWhileOutputIsStillOpen()
+    {
+        // The grandchild keeps the redirected output open after the process exits
+        var psi = OperatingSystem.IsWindows()
+            ? new ProcessStartInfo("cmd.exe", "/c start /b ping -n 6 127.0.0.1")
+            : new ProcessStartInfo("/bin/sh", "-c \"sleep 5 &\"");
+        psi.UseShellExecute = false;
+        psi.CreateNoWindow = true;
+        psi.RedirectStandardOutput = true;
+
+        using var cts = new CancellationTokenSource();
+        using var process = new Process { StartInfo = psi, EnableRaisingEvents = true };
+        process.OutputDataReceived += (_, _) => { };
+        process.Exited += (_, _) => cts.CancelAfter(100);
+
+        process.Start();
+        process.BeginOutputReadLine();
+        var stopwatch = Stopwatch.StartNew();
+
+        var ex = await Assert.ThrowsAsync<TaskCanceledException>(async () => await process.WaitForExitAsync(cts.Token));
+        Assert.Equal(cts.Token, ex.CancellationToken);
+        Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(4), $"The wait took {stopwatch.Elapsed} to be canceled.");
+    }
+
+    [Fact]
     public void UnreachableException_DefaultConstructor()
     {
         var exception = new UnreachableException();

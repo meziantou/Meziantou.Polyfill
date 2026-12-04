@@ -62,7 +62,7 @@ static partial class PolyfillExtensions
             if (target.HasExited)
             {
                 // Wait until output streams have been drained
-                target.WaitForExit();
+                await WaitUntilOutputEOF(target, cancellationToken).ConfigureAwait(false);
                 return;
             }
             throw;
@@ -80,11 +80,36 @@ static partial class PolyfillExtensions
             }
 
             // Wait until output streams have been drained
-            target.WaitForExit();
+            await WaitUntilOutputEOF(target, cancellationToken).ConfigureAwait(false);
         }
         finally
         {
             target.Exited -= Handler;
+        }
+
+        // .NET Framework only reports the end of output through a blocking WaitForExit().
+        // A pool thread blocks on it, and the token can still cancel the wait.
+        static async Task WaitUntilOutputEOF(Process target, CancellationToken cancellationToken)
+        {
+            var eof = new TaskCompletionSourceWithCancellation<bool>();
+            _ = Task.Run(() => target.WaitForExit()).ContinueWith(
+                static (task, state) =>
+                {
+                    var source = (TaskCompletionSource<bool>)state!;
+                    if (task.Exception is not null)
+                    {
+                        source.TrySetException(task.Exception.InnerExceptions);
+                    }
+                    else
+                    {
+                        source.TrySetResult(true);
+                    }
+                },
+                eof,
+                CancellationToken.None,
+                TaskContinuationOptions.ExecuteSynchronously,
+                TaskScheduler.Default);
+            await eof.WaitWithCancellationAsync(cancellationToken).ConfigureAwait(false);
         }
     }
 }
