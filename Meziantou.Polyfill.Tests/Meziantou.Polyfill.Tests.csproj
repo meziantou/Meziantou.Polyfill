@@ -18,6 +18,11 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.0" />
     <PackageReference Include="System.ValueTuple" Version="4.6.2" />
+
+    <!-- Microsoft.Testing.Extensions.CodeCoverage and Microsoft.Testing.Extensions.GitHubActionsReport reference a vulnerable version.
+         NuGet prunes the package when targeting .NET 10 and later. -->
+    <PackageReference Include="System.Text.Json" Version="10.0.16" Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))" />
+
     <ProjectReference Include="..\Meziantou.Polyfill\Meziantou.Polyfill.csproj" PrivateAssets="all" ReferenceOutputAssembly="false" OutputItemType="Analyzer" SetTargetFramework="TargetFramework=netstandard2.0" />
 
     <Reference Include="System.Net.Http" Condition="$(TargetFramework) == 'net472' OR $(TargetFramework) == 'net48' OR $(TargetFramework) == 'net481'" />
