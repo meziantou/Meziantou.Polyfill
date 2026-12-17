@@ -701,6 +701,15 @@
       "net10.0",
       "net11.0"
     ],
+    "M:System.Byte.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.Byte@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Byte.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.Byte@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Byte.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Byte@,System.Int32@)": [
+      "net11.0"
+    ],
     "M:System.Char.Equals(System.Char,System.StringComparison)": [
       "net11.0"
     ],
@@ -1419,6 +1428,15 @@
       "net10.0",
       "net11.0"
     ],
+    "M:System.Decimal.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.Decimal@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Decimal.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.Decimal@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Decimal.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Decimal@,System.Int32@)": [
+      "net11.0"
+    ],
     "M:System.Delegate.EnumerateInvocationList``1(``0)": [
       "net9.0",
       "net10.0",
@@ -1538,6 +1556,15 @@
       "net8.0",
       "net9.0",
       "net10.0",
+      "net11.0"
+    ],
+    "M:System.Double.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.Double@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Double.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.Double@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Double.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Double@,System.Int32@)": [
       "net11.0"
     ],
     "M:System.Enum.GetNames``1": [
@@ -1751,6 +1778,15 @@
       "net8.0",
       "net9.0",
       "net10.0",
+      "net11.0"
+    ],
+    "M:System.Half.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.Half@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Half.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.Half@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Half.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Half@,System.Int32@)": [
       "net11.0"
     ],
     "M:System.IO.Directory.CreateTempSubdirectory(System.String)": [
@@ -2294,6 +2330,15 @@
       "net10.0",
       "net11.0"
     ],
+    "M:System.Int128.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.Int128@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Int128.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.Int128@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Int128.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Int128@,System.Int32@)": [
+      "net11.0"
+    ],
     "M:System.Int16.Parse(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider)": [
       "net8.0",
       "net9.0",
@@ -2378,6 +2423,15 @@
       "net8.0",
       "net9.0",
       "net10.0",
+      "net11.0"
+    ],
+    "M:System.Int16.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.Int16@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Int16.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.Int16@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Int16.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Int16@,System.Int32@)": [
       "net11.0"
     ],
     "M:System.Int32.Parse(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider)": [
@@ -2466,6 +2520,15 @@
       "net10.0",
       "net11.0"
     ],
+    "M:System.Int32.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.Int32@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Int32.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.Int32@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Int32.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Int32@,System.Int32@)": [
+      "net11.0"
+    ],
     "M:System.Int64.Parse(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider)": [
       "net8.0",
       "net9.0",
@@ -2552,6 +2615,15 @@
       "net10.0",
       "net11.0"
     ],
+    "M:System.Int64.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.Int64@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Int64.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.Int64@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Int64.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Int64@,System.Int32@)": [
+      "net11.0"
+    ],
     "M:System.IntPtr.TryParse(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.IntPtr@)": [
       "net8.0",
       "net9.0",
@@ -2614,6 +2686,15 @@
       "net8.0",
       "net9.0",
       "net10.0",
+      "net11.0"
+    ],
+    "M:System.IntPtr.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.IntPtr@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.IntPtr.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.IntPtr@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.IntPtr.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.IntPtr@,System.Int32@)": [
       "net11.0"
     ],
     "M:System.Linq.AsyncEnumerable.AggregateAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Func{``0,``0,System.Threading.CancellationToken,System.Threading.Tasks.ValueTask{``0}},System.Threading.CancellationToken)": [
@@ -3986,6 +4067,15 @@
       "net10.0",
       "net11.0"
     ],
+    "M:System.Numerics.BigInteger.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.Numerics.BigInteger@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Numerics.BigInteger.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.Numerics.BigInteger@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Numerics.BigInteger.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Numerics.BigInteger@,System.Int32@)": [
+      "net11.0"
+    ],
     "M:System.ObjectDisposedException.ThrowIf(System.Boolean,System.Object)": [
       "net7.0",
       "net8.0",
@@ -4167,6 +4257,15 @@
       "net10.0",
       "net11.0"
     ],
+    "M:System.Runtime.InteropServices.NFloat.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.Runtime.InteropServices.NFloat@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Runtime.InteropServices.NFloat.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.Runtime.InteropServices.NFloat@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Runtime.InteropServices.NFloat.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Runtime.InteropServices.NFloat@,System.Int32@)": [
+      "net11.0"
+    ],
     "M:System.SByte.Parse(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider)": [
       "net8.0",
       "net9.0",
@@ -4251,6 +4350,15 @@
       "net8.0",
       "net9.0",
       "net10.0",
+      "net11.0"
+    ],
+    "M:System.SByte.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.SByte@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.SByte.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.SByte@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.SByte.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.SByte@,System.Int32@)": [
       "net11.0"
     ],
     "M:System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(System.ReadOnlySpan{System.Byte},System.Byte)": [
@@ -4947,6 +5055,15 @@
       "net8.0",
       "net9.0",
       "net10.0",
+      "net11.0"
+    ],
+    "M:System.Single.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.Single@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Single.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.Single@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.Single.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Single@,System.Int32@)": [
       "net11.0"
     ],
     "M:System.String.Concat(System.ReadOnlySpan{System.Char},System.ReadOnlySpan{System.Char})": [
@@ -5906,6 +6023,15 @@
       "net10.0",
       "net11.0"
     ],
+    "M:System.UInt128.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.UInt128@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.UInt128.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.UInt128@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.UInt128.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.UInt128@,System.Int32@)": [
+      "net11.0"
+    ],
     "M:System.UInt16.Parse(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider)": [
       "net8.0",
       "net9.0",
@@ -5990,6 +6116,15 @@
       "net8.0",
       "net9.0",
       "net10.0",
+      "net11.0"
+    ],
+    "M:System.UInt16.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.UInt16@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.UInt16.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.UInt16@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.UInt16.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.UInt16@,System.Int32@)": [
       "net11.0"
     ],
     "M:System.UInt32.Parse(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider)": [
@@ -6078,6 +6213,15 @@
       "net10.0",
       "net11.0"
     ],
+    "M:System.UInt32.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.UInt32@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.UInt32.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.UInt32@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.UInt32.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.UInt32@,System.Int32@)": [
+      "net11.0"
+    ],
     "M:System.UInt64.Parse(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider)": [
       "net8.0",
       "net9.0",
@@ -6164,6 +6308,15 @@
       "net10.0",
       "net11.0"
     ],
+    "M:System.UInt64.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.UInt64@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.UInt64.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.UInt64@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.UInt64.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.UInt64@,System.Int32@)": [
+      "net11.0"
+    ],
     "M:System.UIntPtr.TryParse(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.UIntPtr@)": [
       "net8.0",
       "net9.0",
@@ -6226,6 +6379,15 @@
       "net8.0",
       "net9.0",
       "net10.0",
+      "net11.0"
+    ],
+    "M:System.UIntPtr.TryParsePartial(System.ReadOnlySpan{System.Byte},System.Globalization.NumberStyles,System.IFormatProvider,System.UIntPtr@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.UIntPtr.TryParsePartial(System.ReadOnlySpan{System.Char},System.Globalization.NumberStyles,System.IFormatProvider,System.UIntPtr@,System.Int32@)": [
+      "net11.0"
+    ],
+    "M:System.UIntPtr.TryParsePartial(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.UIntPtr@,System.Int32@)": [
       "net11.0"
     ],
     "M:System.Uri.EscapeDataString(System.ReadOnlySpan{System.Char})": [

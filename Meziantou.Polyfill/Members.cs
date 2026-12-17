@@ -89,6 +89,63 @@ internal partial struct Members
         context.AddSource(path, SourceText.From(_sourcePrefix + content, Encoding.UTF8));
     }
 
+    // Emits the enabled polyfills of a group in a single file, followed by the shared code of the group.
+    // The shared code can declare file-local types, so it is not visible outside of the group.
+    private void AddGroupSource(SourceProductionContext context, string path, GroupSourceBuilder group, string[]? sharedUsings, string? sharedSource)
+    {
+        if (group.IsEmpty)
+            return;
+
+        if (sharedUsings is not null)
+        {
+            group.AddUsings(sharedUsings);
+        }
+
+        AddSource(context, path, group.Build(sharedSource));
+    }
+
+    private sealed class GroupSourceBuilder
+    {
+        private readonly SortedSet<string> _usings = new(StringComparer.Ordinal);
+        private readonly StringBuilder _body = new();
+
+        public bool IsEmpty => _body.Length == 0;
+
+        public void Add(string[] usings, string body)
+        {
+            AddUsings(usings);
+            _body.Append(body).Append('\n');
+        }
+
+        public void AddUsings(string[] usings)
+        {
+            foreach (var item in usings)
+            {
+                _usings.Add(item);
+            }
+        }
+
+        public string Build(string? sharedSource)
+        {
+            var sb = new StringBuilder();
+            sb.Append("#pragma warning disable\n");
+            sb.Append("#nullable enable annotations\n");
+            foreach (var item in _usings)
+            {
+                sb.Append(item).Append('\n');
+            }
+
+            sb.Append('\n');
+            sb.Append(_body);
+            if (sharedSource is not null)
+            {
+                sb.Append(sharedSource);
+            }
+
+            return sb.ToString();
+        }
+    }
+
     private sealed class IncludeContext
     {
         private readonly Dictionary<IAssemblySymbol, INamedTypeSymbol?> _embeddedAttributeCache

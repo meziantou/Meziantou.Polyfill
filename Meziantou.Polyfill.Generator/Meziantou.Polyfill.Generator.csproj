@@ -14,6 +14,9 @@
     <EmbeddedResource Include="../Meziantou.Polyfill.Editor/*.cs" Visible="False">
       <LogicalName>%(FileName)%(Extension)</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="../Meziantou.Polyfill.Editor/Groups/*.cs" Visible="False">
+      <LogicalName>Groups/%(FileName)%(Extension)</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
 
 </Project>
