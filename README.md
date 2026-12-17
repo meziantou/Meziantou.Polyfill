@@ -205,7 +205,7 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>`
 - `System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, TRest> where TRest : struct`
 
-### Methods (1100)
+### Methods (1154)
 
 - `System.ArgumentException.ThrowIfNullOrEmpty(System.String? argument, [System.String? paramName = null])`
 - `System.ArgumentException.ThrowIfNullOrWhiteSpace(System.String? argument, [System.String? paramName = null])`
@@ -276,6 +276,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.Byte.TryParse(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Byte result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Byte.TryParse(System.ReadOnlySpan<System.Char> s, System.IFormatProvider? provider, out System.Byte result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Byte.TryParse(System.String? s, System.IFormatProvider? provider, out System.Byte result)`
+- `System.Byte.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Byte result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Byte.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Byte result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Byte.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Byte result, out System.Int32 charsConsumed)`
 - `System.Char.Equals(System.Char other, System.StringComparison comparisonType)`
 - `System.Char.IsAscii(System.Char c)`
 - `System.Char.IsAsciiDigit(System.Char c)`
@@ -403,6 +406,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.Decimal.TryParse(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Decimal result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Decimal.TryParse(System.ReadOnlySpan<System.Char> s, System.IFormatProvider? provider, out System.Decimal result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Decimal.TryParse(System.String? s, System.IFormatProvider? provider, out System.Decimal result)`
+- `System.Decimal.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Decimal result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Decimal.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Decimal result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Decimal.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Decimal result, out System.Int32 charsConsumed)`
 - `System.Delegate.EnumerateInvocationList<TDelegate>(TDelegate? d) where TDelegate : System.Delegate`
 - `System.Diagnostics.Process.Kill(System.Boolean entireProcessTree)`
 - `System.Diagnostics.Process.WaitForExitAsync([System.Threading.CancellationToken cancellationToken = default])`
@@ -420,6 +426,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.Double.TryParse(System.ReadOnlySpan<System.Char> s, out System.Double result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Double.TryParse(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Double result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Double.TryParse(System.ReadOnlySpan<System.Char> s, System.IFormatProvider? provider, out System.Double result)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Double.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Double result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Double.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Double result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Double.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Double result, out System.Int32 charsConsumed)`
 - `System.Enum.GetNames<TEnum>() where TEnum : struct, System.Enum`
 - `System.Enum.GetValues<TEnum>() where TEnum : struct, System.Enum`
 - `System.Enum.IsDefined<TEnum>(TEnum value) where TEnum : struct, System.Enum`
@@ -448,6 +457,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.Guid.TryParse(System.ReadOnlySpan<System.Char> s, System.IFormatProvider? provider, out System.Guid result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Guid.TryParse(System.String? s, System.IFormatProvider? provider, out System.Guid result)`
 - `System.Guid.TryParseExact(System.ReadOnlySpan<System.Char> input, System.ReadOnlySpan<System.Char> format, out System.Guid result)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Half.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Half result, out System.Int32 bytesConsumed)` _(requires `T:System.Half`, ``T:System.ReadOnlySpan`1``)_
+- `System.Half.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Half result, out System.Int32 charsConsumed)` _(requires `T:System.Half`, ``T:System.ReadOnlySpan`1``)_
+- `System.Half.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Half result, out System.Int32 charsConsumed)` _(requires `T:System.Half`)_
 - `System.HashCode.Add<T>(T value)`
 - `System.HashCode.Add<T>(T value, System.Collections.Generic.IEqualityComparer<T>? comparer)`
 - `System.HashCode.Combine<T1>(T1 value1)`
@@ -541,6 +553,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.Index.GetOffset(System.Int32 length)`
 - `System.Index.ToString()`
 - `System.Index.implicit operator System.Index(System.Int32 value)`
+- `System.Int128.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Int128 result, out System.Int32 bytesConsumed)` _(requires `T:System.Int128`, ``T:System.ReadOnlySpan`1``)_
+- `System.Int128.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Int128 result, out System.Int32 charsConsumed)` _(requires `T:System.Int128`, ``T:System.ReadOnlySpan`1``)_
+- `System.Int128.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Int128 result, out System.Int32 charsConsumed)` _(requires `T:System.Int128`)_
 - `System.Int16.Parse(System.ReadOnlySpan<System.Byte> utf8Text, [System.Globalization.NumberStyles style = System.Globalization.NumberStyles.Integer], [System.IFormatProvider? provider = null])` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Int16.Parse(System.ReadOnlySpan<System.Byte> utf8Text, System.IFormatProvider? provider)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Int16.Parse(System.ReadOnlySpan<System.Char> s, [System.Globalization.NumberStyles style = System.Globalization.NumberStyles.Integer], [System.IFormatProvider? provider = null])` _(requires ``T:System.ReadOnlySpan`1``)_
@@ -553,6 +568,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.Int16.TryParse(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Int16 result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Int16.TryParse(System.ReadOnlySpan<System.Char> s, System.IFormatProvider? provider, out System.Int16 result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Int16.TryParse(System.ReadOnlySpan<System.Char> s, out System.Int16 result)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Int16.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Int16 result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Int16.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Int16 result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Int16.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Int16 result, out System.Int32 charsConsumed)`
 - `System.Int32.Parse(System.ReadOnlySpan<System.Byte> utf8Text, [System.Globalization.NumberStyles style = System.Globalization.NumberStyles.Integer], [System.IFormatProvider? provider = null])` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Int32.Parse(System.ReadOnlySpan<System.Byte> utf8Text, System.IFormatProvider? provider)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Int32.Parse(System.ReadOnlySpan<System.Char> s, [System.Globalization.NumberStyles style = System.Globalization.NumberStyles.Integer], [System.IFormatProvider? provider = null])` _(requires ``T:System.ReadOnlySpan`1``)_
@@ -565,6 +583,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.Int32.TryParse(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Int32 result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Int32.TryParse(System.ReadOnlySpan<System.Char> s, System.IFormatProvider? provider, out System.Int32 result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Int32.TryParse(System.ReadOnlySpan<System.Char> s, out System.Int32 result)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Int32.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Int32 result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Int32.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Int32 result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Int32.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Int32 result, out System.Int32 charsConsumed)`
 - `System.Int64.Parse(System.ReadOnlySpan<System.Byte> utf8Text, [System.Globalization.NumberStyles style = System.Globalization.NumberStyles.Integer], [System.IFormatProvider? provider = null])` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Int64.Parse(System.ReadOnlySpan<System.Byte> utf8Text, System.IFormatProvider? provider)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Int64.Parse(System.ReadOnlySpan<System.Char> s, [System.Globalization.NumberStyles style = System.Globalization.NumberStyles.Integer], [System.IFormatProvider? provider = null])` _(requires ``T:System.ReadOnlySpan`1``)_
@@ -577,6 +598,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.Int64.TryParse(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Int64 result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Int64.TryParse(System.ReadOnlySpan<System.Char> s, System.IFormatProvider? provider, out System.Int64 result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Int64.TryParse(System.ReadOnlySpan<System.Char> s, out System.Int64 result)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Int64.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Int64 result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Int64.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Int64 result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Int64.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Int64 result, out System.Int32 charsConsumed)`
 - `nint.TryParse(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out nint result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `nint.TryParse(System.ReadOnlySpan<System.Byte> utf8Text, System.IFormatProvider? provider, out nint result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `nint.TryParse(System.ReadOnlySpan<System.Byte> utf8Text, out nint result)` _(requires ``T:System.ReadOnlySpan`1``)_
@@ -586,6 +610,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `nint.TryParse(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out nint result)`
 - `nint.TryParse(System.String? s, System.IFormatProvider? provider, out nint result)`
 - `nint.TryParse(System.String? s, out nint result)`
+- `nint.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out nint result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `nint.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out nint result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `nint.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out nint result, out System.Int32 charsConsumed)`
 - `System.Linq.AsyncEnumerable.AggregateAsync<TSource>(this System.Collections.Generic.IAsyncEnumerable<TSource> source, System.Func<TSource, TSource, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<TSource>> func, [System.Threading.CancellationToken cancellationToken = default])` _(requires ``T:System.Collections.Generic.IAsyncEnumerable`1``, ``T:System.Collections.Generic.IAsyncEnumerator`1``, ``T:System.Threading.Tasks.ValueTask`1``)_
 - `System.Linq.AsyncEnumerable.AggregateAsync<TSource>(this System.Collections.Generic.IAsyncEnumerable<TSource> source, System.Func<TSource, TSource, TSource> func, [System.Threading.CancellationToken cancellationToken = default])` _(requires ``T:System.Collections.Generic.IAsyncEnumerable`1``, ``T:System.Collections.Generic.IAsyncEnumerator`1``, ``T:System.Threading.Tasks.ValueTask`1``)_
 - `System.Linq.AsyncEnumerable.AggregateAsync<TSource, TAccumulate>(this System.Collections.Generic.IAsyncEnumerable<TSource> source, TAccumulate seed, System.Func<TAccumulate, TSource, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<TAccumulate>> func, [System.Threading.CancellationToken cancellationToken = default])` _(requires ``T:System.Collections.Generic.IAsyncEnumerable`1``, ``T:System.Threading.Tasks.ValueTask`1``)_
@@ -847,6 +874,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.Net.Sockets.UdpClient.SendAsync(System.ReadOnlyMemory<System.Byte> datagram, System.String? hostname, System.Int32 port, [System.Threading.CancellationToken cancellationToken = default])` _(requires ``T:System.ReadOnlyMemory`1``, ``T:System.Threading.Tasks.ValueTask`1``)_
 - `System.Net.Sockets.UdpClient.SendAsync(System.ReadOnlyMemory<System.Byte> datagram, [System.Threading.CancellationToken cancellationToken = default])` _(requires ``T:System.ReadOnlyMemory`1``, ``T:System.Threading.Tasks.ValueTask`1``)_
 - `System.Nullable.GetValueRefOrDefaultRef<T>(ref readonly System.Nullable<T> nullable) where T : struct` _(requires `T:System.Runtime.CompilerServices.Unsafe`)_
+- `System.Numerics.BigInteger.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Numerics.BigInteger result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Numerics.BigInteger.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Numerics.BigInteger result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Numerics.BigInteger.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Numerics.BigInteger result, out System.Int32 charsConsumed)`
 - `System.ObjectDisposedException.ThrowIf(System.Boolean condition, System.Object instance)`
 - `System.ObjectDisposedException.ThrowIf(System.Boolean condition, System.Type type)`
 - `System.OperatingSystem.IsLinux()`
@@ -898,6 +928,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.Runtime.CompilerServices.RuntimeHelpers.GetSubArray<T>(T[] array, System.Range range)`
 - `System.Runtime.InteropServices.CollectionsMarshal.AsSpan<T>(System.Collections.Generic.List<T>? list)` _(requires ``T:System.Span`1``)_
 - `System.Runtime.InteropServices.MemoryMarshal.Write<T>(System.Span<System.Byte> destination, in T value) where T : struct` _(requires ``T:System.Span`1``)_
+- `System.Runtime.InteropServices.NFloat.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Runtime.InteropServices.NFloat result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``, `T:System.Runtime.InteropServices.NFloat`)_
+- `System.Runtime.InteropServices.NFloat.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Runtime.InteropServices.NFloat result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``, `T:System.Runtime.InteropServices.NFloat`)_
+- `System.Runtime.InteropServices.NFloat.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Runtime.InteropServices.NFloat result, out System.Int32 charsConsumed)` _(requires `T:System.Runtime.InteropServices.NFloat`)_
 - `System.SByte.Parse(System.ReadOnlySpan<System.Byte> utf8Text, [System.Globalization.NumberStyles style = System.Globalization.NumberStyles.Integer], [System.IFormatProvider? provider = null])` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.SByte.Parse(System.ReadOnlySpan<System.Byte> utf8Text, System.IFormatProvider? provider)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.SByte.Parse(System.ReadOnlySpan<System.Char> s, [System.Globalization.NumberStyles style = System.Globalization.NumberStyles.Integer], [System.IFormatProvider? provider = null])` _(requires ``T:System.ReadOnlySpan`1``)_
@@ -910,6 +943,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.SByte.TryParse(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.SByte result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.SByte.TryParse(System.ReadOnlySpan<System.Char> s, System.IFormatProvider? provider, out System.SByte result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.SByte.TryParse(System.ReadOnlySpan<System.Char> s, out System.SByte result)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.SByte.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.SByte result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.SByte.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.SByte result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.SByte.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.SByte result, out System.Int32 charsConsumed)`
 - `System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(System.ReadOnlySpan<System.Byte> source, System.Byte value)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(System.ReadOnlySpan<System.Byte> left, System.ReadOnlySpan<System.Byte> right)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Security.Cryptography.HMACSHA256.HashData(System.Byte[] key, System.Byte[] source)`
@@ -1004,6 +1040,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.Single.TryParse(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Single result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Single.TryParse(System.ReadOnlySpan<System.Char> s, System.IFormatProvider? provider, out System.Single result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Single.TryParse(System.ReadOnlySpan<System.Char> s, out System.Single result)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Single.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Single result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Single.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Single result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.Single.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.Single result, out System.Int32 charsConsumed)`
 - `System.String.Concat(System.ReadOnlySpan<System.Char> str0, System.ReadOnlySpan<System.Char> str1)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.String.Concat(System.ReadOnlySpan<System.Char> str0, System.ReadOnlySpan<System.Char> str1, System.ReadOnlySpan<System.Char> str2)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.String.Concat(System.ReadOnlySpan<System.Char> str0, System.ReadOnlySpan<System.Char> str1, System.ReadOnlySpan<System.Char> str2, System.ReadOnlySpan<System.Char> str3)` _(requires ``T:System.ReadOnlySpan`1``)_
@@ -1191,6 +1230,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.Type.GetMethod(System.String name, System.Int32 genericParameterCount, System.Reflection.BindingFlags bindingAttr, System.Type[] types)` _(when `M:System.Type.GetMethod(System.String,System.Int32,System.Reflection.BindingFlags,System.Reflection.Binder,System.Type[],System.Reflection.ParameterModifier[])` is generated)_
 - `System.Type.GetMethod(System.String name, System.Reflection.BindingFlags bindingAttr, System.Type[] types)`
 - `System.Type.IsAssignableTo(System.Type? targetType)`
+- `System.UInt128.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.UInt128 result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``, `T:System.UInt128`)_
+- `System.UInt128.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.UInt128 result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``, `T:System.UInt128`)_
+- `System.UInt128.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.UInt128 result, out System.Int32 charsConsumed)` _(requires `T:System.UInt128`)_
 - `System.UInt16.Parse(System.ReadOnlySpan<System.Byte> utf8Text, [System.Globalization.NumberStyles style = System.Globalization.NumberStyles.Integer], [System.IFormatProvider? provider = null])` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.UInt16.Parse(System.ReadOnlySpan<System.Byte> utf8Text, System.IFormatProvider? provider)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.UInt16.Parse(System.ReadOnlySpan<System.Char> s, [System.Globalization.NumberStyles style = System.Globalization.NumberStyles.Integer], [System.IFormatProvider? provider = null])` _(requires ``T:System.ReadOnlySpan`1``)_
@@ -1203,6 +1245,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.UInt16.TryParse(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.UInt16 result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.UInt16.TryParse(System.ReadOnlySpan<System.Char> s, System.IFormatProvider? provider, out System.UInt16 result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.UInt16.TryParse(System.ReadOnlySpan<System.Char> s, out System.UInt16 result)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.UInt16.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.UInt16 result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.UInt16.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.UInt16 result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.UInt16.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.UInt16 result, out System.Int32 charsConsumed)`
 - `System.UInt32.Parse(System.ReadOnlySpan<System.Byte> utf8Text, [System.Globalization.NumberStyles style = System.Globalization.NumberStyles.Integer], [System.IFormatProvider? provider = null])` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.UInt32.Parse(System.ReadOnlySpan<System.Byte> utf8Text, System.IFormatProvider? provider)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.UInt32.Parse(System.ReadOnlySpan<System.Char> s, [System.Globalization.NumberStyles style = System.Globalization.NumberStyles.Integer], [System.IFormatProvider? provider = null])` _(requires ``T:System.ReadOnlySpan`1``)_
@@ -1215,6 +1260,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.UInt32.TryParse(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.UInt32 result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.UInt32.TryParse(System.ReadOnlySpan<System.Char> s, System.IFormatProvider? provider, out System.UInt32 result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.UInt32.TryParse(System.ReadOnlySpan<System.Char> s, out System.UInt32 result)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.UInt32.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.UInt32 result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.UInt32.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.UInt32 result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.UInt32.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.UInt32 result, out System.Int32 charsConsumed)`
 - `System.UInt64.Parse(System.ReadOnlySpan<System.Byte> utf8Text, [System.Globalization.NumberStyles style = System.Globalization.NumberStyles.Integer], [System.IFormatProvider? provider = null])` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.UInt64.Parse(System.ReadOnlySpan<System.Byte> utf8Text, System.IFormatProvider? provider)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.UInt64.Parse(System.ReadOnlySpan<System.Char> s, [System.Globalization.NumberStyles style = System.Globalization.NumberStyles.Integer], [System.IFormatProvider? provider = null])` _(requires ``T:System.ReadOnlySpan`1``)_
@@ -1227,6 +1275,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.UInt64.TryParse(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.UInt64 result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.UInt64.TryParse(System.ReadOnlySpan<System.Char> s, System.IFormatProvider? provider, out System.UInt64 result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.UInt64.TryParse(System.ReadOnlySpan<System.Char> s, out System.UInt64 result)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.UInt64.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.UInt64 result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.UInt64.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.UInt64 result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `System.UInt64.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out System.UInt64 result, out System.Int32 charsConsumed)`
 - `nuint.TryParse(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out nuint result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `nuint.TryParse(System.ReadOnlySpan<System.Byte> utf8Text, System.IFormatProvider? provider, out nuint result)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `nuint.TryParse(System.ReadOnlySpan<System.Byte> utf8Text, out nuint result)` _(requires ``T:System.ReadOnlySpan`1``)_
@@ -1236,6 +1287,9 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `nuint.TryParse(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out nuint result)`
 - `nuint.TryParse(System.String? s, System.IFormatProvider? provider, out nuint result)`
 - `nuint.TryParse(System.String? s, out nuint result)`
+- `nuint.TryParsePartial(System.ReadOnlySpan<System.Byte> utf8Text, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out nuint result, out System.Int32 bytesConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `nuint.TryParsePartial(System.ReadOnlySpan<System.Char> s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out nuint result, out System.Int32 charsConsumed)` _(requires ``T:System.ReadOnlySpan`1``)_
+- `nuint.TryParsePartial(System.String? s, System.Globalization.NumberStyles style, System.IFormatProvider? provider, out nuint result, out System.Int32 charsConsumed)`
 - `System.Uri.EscapeDataString(System.ReadOnlySpan<System.Char> charsToEscape)` _(requires ``T:System.ReadOnlySpan`1``)_
 - `System.Uri.TryEscapeDataString(System.ReadOnlySpan<System.Char> charsToEscape, System.Span<System.Char> destination, out System.Int32 charsWritten)` _(requires ``T:System.ReadOnlySpan`1``, ``T:System.Span`1``)_
 - `System.Uri.TryUnescapeDataString(System.ReadOnlySpan<System.Char> charsToUnescape, System.Span<System.Char> destination, out System.Int32 charsWritten)` _(requires ``T:System.ReadOnlySpan`1``, ``T:System.Span`1``)_

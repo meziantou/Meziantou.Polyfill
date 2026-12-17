@@ -57,7 +57,23 @@ if (args.Contains("--generate-all-symbols"))
 
 //
 var assembly = Assembly.GetExecutingAssembly();
+
+// Shared code of the groups declared with "// group <name>" (Meziantou.Polyfill.Editor/Groups/<name>.cs)
+const string GroupResourcePrefix = "Groups/";
+var groups = assembly.GetManifestResourceNames()
+    .Where(item => item.StartsWith(GroupResourcePrefix, StringComparison.Ordinal))
+    .OrderBy(_ => _, StringComparer.Ordinal)
+    .ToDictionary(
+        item => Path.GetFileNameWithoutExtension(item),
+        item => PolyfillData.Get(compilation, "Group:" + Path.GetFileNameWithoutExtension(item), $$""""
+                  #pragma warning disable
+                  #nullable enable annotations
+                  {{ReadResourceAsString(item)}}
+                  """", isGroupSharedCode: true),
+        StringComparer.Ordinal);
+
 var polyfills = assembly.GetManifestResourceNames()
+      .Where(item => !item.StartsWith(GroupResourcePrefix, StringComparison.Ordinal))
       .OrderBy(_ => _, StringComparer.Ordinal)
       .Select((item, index) =>
       {
@@ -68,6 +84,10 @@ var polyfills = assembly.GetManifestResourceNames()
                   {{ReadResourceAsString(item)}}
                   """");
           xmlDocumentationId = polyfillData.XmlDocumentationId ?? xmlDocumentationId;
+          if (polyfillData.GroupName is not null && groups.TryGetValue(polyfillData.GroupName, out var groupData))
+          {
+              polyfillData.MergeGroupRequirements(groupData);
+          }
 
           var symbols = DocumentationCommentId.GetSymbolsForDeclarationId(xmlDocumentationId, compilation);
           if (symbols.Length == 0)
@@ -116,6 +136,13 @@ var polyfills = assembly.GetManifestResourceNames()
           };
       })
       .ToArray();
+
+// Ensure the shared code of each group is used
+foreach (var groupName in groups.Keys)
+{
+    if (!polyfills.Any(p => p.PolyfillData.GroupName == groupName))
+        throw new InvalidOperationException($"The group '{groupName}' (Meziantou.Polyfill.Editor/Groups/{groupName}.cs) is not used by any polyfill");
+}
 
 // Ensure there is no duplicated polyfill
 var duplicatePolyfills = polyfills.GroupBy(p => p.TypeName, StringComparer.Ordinal).Where(g => g.Count() > 1).ToArray();
@@ -422,7 +449,7 @@ async Task GenerateMembers()
 
     sb.AppendLine("public void AddSources(SourceProductionContext context)");
     sb.AppendLine("{");
-    foreach (var group in polyfills.GroupBy(p => p.CSharpFieldName, StringComparer.Ordinal))
+    foreach (var group in polyfills.Where(p => p.PolyfillData.GroupName is null).GroupBy(p => p.CSharpFieldName, StringComparer.Ordinal))
     {
         sb.AppendLine($"    if ({group.Key} != 0)");
         sb.AppendLine("    {");
@@ -431,6 +458,22 @@ async Task GenerateMembers()
             sb.AppendLine($"        if (({polyfill.CSharpFieldName} & {polyfill.CSharpFieldBitMask}ul) == {polyfill.CSharpFieldBitMask}ul)");
             sb.AppendLine($"            AddSource(context, \"{polyfill.OutputPath}\", PolyfillContents.{polyfill.CSharpSourceTextPropertyName});");
         }
+        sb.AppendLine("    }");
+    }
+
+    // The enabled polyfills of a group are emitted in a single file, followed by the shared code of the group
+    foreach (var group in polyfills.Where(p => p.PolyfillData.GroupName is not null).GroupBy(p => p.PolyfillData.GroupName!, StringComparer.Ordinal).OrderBy(g => g.Key, StringComparer.Ordinal))
+    {
+        sb.AppendLine("    {");
+        sb.AppendLine("        var groupSource = new GroupSourceBuilder();");
+        foreach (var polyfill in group)
+        {
+            sb.AppendLine($"        if (({polyfill.CSharpFieldName} & {polyfill.CSharpFieldBitMask}ul) == {polyfill.CSharpFieldBitMask}ul)");
+            sb.AppendLine($"            groupSource.Add(PolyfillContents.{polyfill.CSharpUsingsPropertyName}, PolyfillContents.{polyfill.CSharpSourceTextPropertyName});");
+        }
+
+        var sharedCode = groups.ContainsKey(group.Key) ? $"PolyfillContents.{GetGroupPropertyName(group.Key, "Usings")}, PolyfillContents.{GetGroupPropertyName(group.Key, "Source")}" : "null, null";
+        sb.AppendLine($"        AddGroupSource(context, \"Group_{group.Key}.g.cs\", groupSource, {sharedCode});");
         sb.AppendLine("    }");
     }
     sb.AppendLine("}");
@@ -637,11 +680,36 @@ async Task GenerateMembers()
     sb.AppendLine("{");
     foreach (var polyfill in polyfills)
     {
-        sb.AppendLine($"public static string {polyfill.CSharpSourceTextPropertyName} {{ get; }} = \"\"\"\"\"\"\"\"\"\"");
-        sb.AppendLine(polyfill.PolyfillData.Content);
-        sb.AppendLine("\"\"\"\"\"\"\"\"\"\";");
+        // Polyfills of a group are stored without their using directives, which are merged when the group is emitted
+        var isGrouped = polyfill.PolyfillData.GroupName is not null;
+        if (isGrouped)
+        {
+            AppendStringArray(polyfill.CSharpUsingsPropertyName, polyfill.PolyfillData.Usings);
+        }
+
+        AppendString(polyfill.CSharpSourceTextPropertyName, isGrouped ? polyfill.PolyfillData.Body : polyfill.PolyfillData.Content!);
+    }
+
+    foreach (var (groupName, groupData) in groups.OrderBy(g => g.Key, StringComparer.Ordinal))
+    {
+        AppendStringArray(GetGroupPropertyName(groupName, "Usings"), groupData.Usings);
+        AppendString(GetGroupPropertyName(groupName, "Source"), groupData.Body);
     }
     sb.AppendLine("}");
+
+    void AppendString(string propertyName, string value)
+    {
+        sb.AppendLine($"public static string {propertyName} {{ get; }} = \"\"\"\"\"\"\"\"\"\"");
+        sb.AppendLine(value);
+        sb.AppendLine("\"\"\"\"\"\"\"\"\"\";");
+    }
+
+    void AppendStringArray(string propertyName, string[] values)
+    {
+        sb.AppendLine($"public static string[] {propertyName} {{ get; }} = new string[] {{ {string.Join(", ", values.Select(v => "\"" + EscapeStringLiteral(v) + "\""))} }};");
+    }
+
+    static string GetGroupPropertyName(string groupName, string suffix) => "Group_" + groupName + "_" + suffix;
 
     Console.WriteLine("Polyfills: " + polyfills.Length);
     var path = GetMemberFilePath();
@@ -1255,6 +1323,7 @@ internal sealed class Polyfill
     public int CSharpFieldBitIndex => Index % 64;
     public ulong CSharpFieldBitMask => 1uL << (Index % 64);
     public string CSharpSourceTextPropertyName => "Source_" + CSharpName;
+    public string CSharpUsingsPropertyName => "Usings_" + CSharpName;
 
     public override string ToString()
     {

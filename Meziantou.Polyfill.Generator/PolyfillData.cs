@@ -24,6 +24,9 @@ internal sealed partial class PolyfillData
         "System.ReadOnlySpan`1",
         "System.Security.Cryptography.IncrementalHash",
         "System.Diagnostics.CodeAnalysis.StringSyntaxAttribute",
+        "System.Half",
+        "System.Int128",
+        "System.Runtime.InteropServices.NFloat",
         "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler",
         "System.Runtime.CompilerServices.Unsafe",
         "System.Span`1",
@@ -36,6 +39,7 @@ internal sealed partial class PolyfillData
         "System.Threading.Tasks.ValueTask`1",
         "System.TimeProvider",
         "System.TimeOnly",
+        "System.UInt128",
     ];
 
     public PolyfillData(string content) => Content = content;
@@ -58,6 +62,27 @@ internal sealed partial class PolyfillData
     public bool UseUnsafe { get; private set; }
     public bool UseExtensions { get; private set; }
 
+    /// <summary>
+    /// Name of the group declared with "// group &lt;name&gt;", or <see langword="null"/>. The enabled polyfills of a
+    /// group are emitted in a single generated file, together with the group's shared code
+    /// (Meziantou.Polyfill.Editor/Groups/&lt;name&gt;.cs), so the shared code can use file-local types.
+    /// </summary>
+    public string? GroupName { get; private set; }
+
+    /// <summary>The using directives of the file, used to merge the files of a group.</summary>
+    public string[] Usings { get; private set; } = [];
+
+    /// <summary>The content of the file without its using directives, used to merge the files of a group.</summary>
+    public string Body { get; private set; } = "";
+
+    /// <summary>Adds the requirements of the shared code of the group the polyfill belongs to.</summary>
+    public void MergeGroupRequirements(PolyfillData groupData)
+    {
+        RequiredTypes.UnionWith(groupData.RequiredTypes);
+        UseUnsafe |= groupData.UseUnsafe;
+        UseExtensions |= groupData.UseExtensions;
+    }
+
     public override string ToString()
     {
         var sb = new StringBuilder();
@@ -69,7 +94,7 @@ internal sealed partial class PolyfillData
         return sb.ToString();
     }
 
-    public static PolyfillData Get(CSharpCompilation compilation, string documentationDeclarationId, string content)
+    public static PolyfillData Get(CSharpCompilation compilation, string documentationDeclarationId, string content, bool isGroupSharedCode = false)
     {
         var tree = CSharpSyntaxTree.ParseText(content);
         compilation = compilation.AddSyntaxTrees(tree);
@@ -242,6 +267,25 @@ internal sealed partial class PolyfillData
         var finalContent = new AddEmbeddedAttributeRewriter().Visit(root) ?? root;
 
         var data = new PolyfillData(finalContent.ToFullString());
+        data.GroupName = GetGroupName(content);
+        if (data.GroupName is not null && isGroupSharedCode)
+            throw new InvalidOperationException($"The shared code of a group cannot declare a group ('{documentationDeclarationId}')");
+
+        if (data.GroupName is not null || isGroupSharedCode)
+        {
+            var finalRoot = (CompilationUnitSyntax)finalContent;
+            if (finalRoot.Externs.Count > 0 || finalRoot.AttributeLists.Count > 0)
+                throw new InvalidOperationException($"'{documentationDeclarationId}' belongs to a group, so it cannot contain extern aliases or assembly attributes");
+
+            // The leading trivia of the first using directive holds the file header (#pragma, #nullable, comments).
+            // Other using directives must not be conditional, as the usings of a group are merged.
+            if (finalRoot.Usings.Skip(1).Any(u => u.GetLeadingTrivia().Any(t => t.IsDirective)))
+                throw new InvalidOperationException($"'{documentationDeclarationId}' belongs to a group, so its using directives cannot contain preprocessor directives");
+
+            data.Usings = [.. finalRoot.Usings.Select(u => u.WithoutTrivia().ToFullString())];
+            data.Body = string.Concat(finalRoot.Members.Select(m => m.ToFullString())) + finalRoot.EndOfFileToken.LeadingTrivia.ToFullString();
+        }
+
         data.ConditionalMembers = GetConditions(content);
         data.TypeDefines = GetTypeDefines(content);
         data.XmlDocumentationId = documentationDeclarationId;
@@ -342,6 +386,17 @@ internal sealed partial class PolyfillData
             return null;
         }
 
+        static string? GetGroupName(string content)
+        {
+            var matches = GroupRegex().Matches(content.ReplaceLineEndings("\n"));
+            return matches.Count switch
+            {
+                0 => null,
+                1 => matches[0].Groups["name"].Value,
+                _ => throw new InvalidOperationException("A polyfill can belong to only one group"),
+            };
+        }
+
         static string[] GetTypeDefines(string content)
         {
             return [.. TypeDefineRegex().Matches(content.ReplaceLineEndings("\n")).Cast<Match>().Select(m => m.Groups["type"].Value).Order(StringComparer.Ordinal)];
@@ -353,6 +408,9 @@ internal sealed partial class PolyfillData
 
     [GeneratedRegex("""^//\s*XML-DOC:\s+(?<value>.*)$""", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.ExplicitCapture | RegexOptions.Multiline, matchTimeoutMilliseconds: -1)]
     private static partial Regex XmlDocRegex();
+
+    [GeneratedRegex("""^//\s*group\s+(?<name>[A-Za-z0-9_]+)\s*$""", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.ExplicitCapture | RegexOptions.Multiline, matchTimeoutMilliseconds: -1)]
+    private static partial Regex GroupRegex();
 
     [GeneratedRegex("""^//\s*define-type\s+(?<type>[^\s]+)$""", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.ExplicitCapture | RegexOptions.Multiline, matchTimeoutMilliseconds: -1)]
     private static partial Regex TypeDefineRegex();

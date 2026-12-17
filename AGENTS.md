@@ -16,6 +16,7 @@ When creating a new a polyfill, you must:
 - Create a new file in the `Meziantou.Polyfill.Editor` folder named after the XML Comment Identifier (`<xml documentation id>.cs`)
 - All polyfills must be self contained. Use a `file class` if needed to create helpers.
 - If you need to generate a file only when another polyfill is generated, add `// when <xml documentation id>` in the file
+- If several polyfills need the same helper code, do not duplicate it: put the helper in `Meziantou.Polyfill.Editor/Groups/<name>.cs` (use `file` types so it stays private) and add `// group <name>` to each polyfill. The enabled polyfills of a group are emitted in a single file followed by the helper code, so a group's polyfills must not declare `file` types with the same name.
 - If xml documentation id is too long, you can use `// XML-DOC: <xml documentation id>` in the file
 - All polyfill must be in a partial class named `PolyfillExtensions`
 - If using `extension` keyword, the class name can be suffixed with `PolyfillExtensions_<type>` (e.g., `PolyfillExtensions_Int32`) when there is a risk of name collision

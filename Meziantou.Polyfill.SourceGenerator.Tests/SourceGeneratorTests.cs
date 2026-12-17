@@ -321,6 +321,57 @@ public sealed class SourceGeneratorTests
     }
 
     [Fact]
+    public async Task Group_EnabledMembersAndSharedCodeAreEmittedInSingleFile()
+    {
+        var assemblies = await NuGetHelpers.GetNuGetReferences("Microsoft.NETFramework.ReferenceAssemblies.net472", "1.0.3", "");
+        var result = GenerateFiles(
+            """
+            using System.Globalization;
+
+            class Test
+            {
+                void M()
+                {
+                    _ = int.TryParsePartial("12x", NumberStyles.Integer, null, out _, out _);
+                    _ = double.TryParsePartial("1.5x", NumberStyles.Float, null, out _, out _);
+                }
+            }
+            """,
+            assemblyLocations: assemblies,
+            includedPolyfills: "M:System.Int32.TryParsePartial(System.String;M:System.Double.TryParsePartial(System.String");
+
+        var generatedFileNames = GetFileNames(result.GeneratorResult).ToArray();
+        Assert.Equal(["Group_NumberPartialParsing.g.cs"], generatedFileNames);
+
+        var content = GetGeneratedFileContent(result.GeneratorResult, "Group_NumberPartialParsing.g.cs");
+        Assert.Equal(2, CountOccurrences(content, "public static bool TryParsePartial("));
+        Assert.Equal(1, CountOccurrences(content, "file static class NumberPartialParser"));
+        Assert.Equal(1, CountOccurrences(content, "using System.Globalization;"));
+        Assert.DoesNotContain("using System.Text;", content, StringComparison.Ordinal);
+
+        static int CountOccurrences(string text, string value)
+        {
+            var count = 0;
+            var index = 0;
+            while ((index = text.IndexOf(value, index, StringComparison.Ordinal)) >= 0)
+            {
+                count++;
+                index += value.Length;
+            }
+
+            return count;
+        }
+    }
+
+    [Fact]
+    public async Task Group_NoMemberEnabled_FileIsNotEmitted()
+    {
+        var assemblies = await NuGetHelpers.GetNuGetReferences("Microsoft.NETFramework.ReferenceAssemblies.net472", "1.0.3", "");
+        var result = GenerateFiles("", assemblyLocations: assemblies, includedPolyfills: "T:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute");
+        Assert.DoesNotContain("Group_NumberPartialParsing.g.cs", GetFileNames(result.GeneratorResult), StringComparer.Ordinal);
+    }
+
+    [Fact]
     public async Task InternalsVisibleTo_EmbeddedTypesAreRegenerated()
     {
         var assemblies = await NuGetHelpers.GetNuGetReferences("NETStandard.Library", "2.0.3", "build/");
