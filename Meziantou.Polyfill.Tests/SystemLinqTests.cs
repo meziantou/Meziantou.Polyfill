@@ -217,6 +217,33 @@ public class SystemLinqTests
     }
 
     [Fact]
+    public void IEnumerable_ExceptBy()
+    {
+        IEnumerable<(int Id, string Name)> a = [(1, "a"), (2, "b"), (3, "c"), (1, "d"), (4, "e")];
+        IEnumerable<int> b = [2, 3];
+        var result = a.ExceptBy(b, i => i.Id);
+        Assert.Equal([(1, "a"), (4, "e")], result);
+    }
+
+    [Fact]
+    public void IEnumerable_ExceptBy_Comparer()
+    {
+        IEnumerable<string> a = ["a", "B", "c", "A", "d"];
+        IEnumerable<string> b = ["b", "C"];
+        var result = a.ExceptBy(b, i => i, StringComparer.OrdinalIgnoreCase);
+        Assert.Equal(["a", "d"], result);
+    }
+
+    [Fact]
+    public void IEnumerable_ExceptBy_ValidatesArgumentsEagerly()
+    {
+        IEnumerable<int> a = [1];
+        Assert.Throws<ArgumentNullException>(() => ((IEnumerable<int>)null!).ExceptBy(a, i => i));
+        Assert.Throws<ArgumentNullException>(() => a.ExceptBy((IEnumerable<int>)null!, i => i));
+        Assert.Throws<ArgumentNullException>(() => a.ExceptBy(a, (Func<int, int>)null!));
+    }
+
+    [Fact]
     public void IEnumerable_UnionBy()
     {
         IEnumerable<int> a = [1, 2, 3];
