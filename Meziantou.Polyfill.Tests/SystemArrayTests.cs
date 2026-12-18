@@ -171,4 +171,85 @@ public sealed class SystemArrayTests
 
         Assert.Equal(new[] { 1, 2, 3 }, values);
     }
+
+    [Fact]
+    public void Clear_AllElements()
+    {
+        var values = new[] { 1, 2, 3, 4 };
+        Array.Clear(values);
+
+        Assert.Equal(new[] { 0, 0, 0, 0 }, values);
+    }
+
+    [Fact]
+    public void Clear_ReferenceTypes()
+    {
+        var values = new[] { "a", "b" };
+        Array.Clear(values);
+
+        Assert.Equal(new string?[] { null, null }, values);
+    }
+
+    [Fact]
+    public void Clear_Empty()
+    {
+        var values = Array.Empty<int>();
+        Array.Clear(values);
+
+        Assert.Empty(values);
+    }
+
+    [Fact]
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "CA1814:Prefer jagged arrays over multidimensional", Justification = "Testing multidimensional arrays")]
+    public void Clear_MultiDimensional()
+    {
+        var values = new int[,] { { 1, 2 }, { 3, 4 } };
+        Array.Clear(values);
+
+        Assert.Equal(new int[,] { { 0, 0 }, { 0, 0 } }, values);
+    }
+
+    [Fact]
+    public void Clear_NonZeroLowerBound()
+    {
+        var values = Array.CreateInstance(typeof(int), [3], [5]);
+        values.SetValue(1, 5);
+        values.SetValue(2, 6);
+        values.SetValue(3, 7);
+
+        Array.Clear(values);
+
+        Assert.Equal(0, values.GetValue(5));
+        Assert.Equal(0, values.GetValue(6));
+        Assert.Equal(0, values.GetValue(7));
+    }
+
+    [Fact]
+    public void Clear_MultiDimensionalNonZeroLowerBound()
+    {
+        var values = Array.CreateInstance(typeof(int), [2, 3], [5, 10]);
+        for (var i = 5; i < 7; i++)
+        {
+            for (var j = 10; j < 13; j++)
+            {
+                values.SetValue((i * 100) + j, i, j);
+            }
+        }
+
+        Array.Clear(values);
+
+        for (var i = 5; i < 7; i++)
+        {
+            for (var j = 10; j < 13; j++)
+            {
+                Assert.Equal(0, values.GetValue(i, j));
+            }
+        }
+    }
+
+    [Fact]
+    public void Clear_NullArray_Throws()
+    {
+        Assert.Throws<ArgumentNullException>(() => Array.Clear(null!));
+    }
 }
