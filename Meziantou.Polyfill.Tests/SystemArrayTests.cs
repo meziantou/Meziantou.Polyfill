@@ -225,6 +225,29 @@ public sealed class SystemArrayTests
     }
 
     [Fact]
+    public void Clear_MultiDimensionalNonZeroLowerBound()
+    {
+        var values = Array.CreateInstance(typeof(int), [2, 3], [5, 10]);
+        for (var i = 5; i < 7; i++)
+        {
+            for (var j = 10; j < 13; j++)
+            {
+                values.SetValue((i * 100) + j, i, j);
+            }
+        }
+
+        Array.Clear(values);
+
+        for (var i = 5; i < 7; i++)
+        {
+            for (var j = 10; j < 13; j++)
+            {
+                Assert.Equal(0, values.GetValue(i, j));
+            }
+        }
+    }
+
+    [Fact]
     public void Clear_NullArray_Throws()
     {
         Assert.Throws<ArgumentNullException>(() => Array.Clear(null!));
