@@ -205,7 +205,7 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>`
 - `System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, TRest> where TRest : struct`
 
-### Methods (1156)
+### Methods (1157)
 
 - `System.ArgumentException.ThrowIfNullOrEmpty(System.String? argument, [System.String? paramName = null])`
 - `System.ArgumentException.ThrowIfNullOrWhiteSpace(System.String? argument, [System.String? paramName = null])`
@@ -220,6 +220,7 @@ Dependency annotations use XML documentation IDs and indicate symbols that must 
 - `System.ArgumentOutOfRangeException.ThrowIfNegative<T>(T value, [System.String? paramName = null]) where T : System.Numerics.INumberBase<T>`
 - `System.ArgumentOutOfRangeException.ThrowIfNotEqual<T>(T value, T other, [System.String? paramName = null])`
 - `System.ArgumentOutOfRangeException.ThrowIfZero<T>(T value, [System.String? paramName = null]) where T : System.Numerics.INumberBase<T>`
+- `System.Array.Clear(System.Array array)`
 - `System.Array.Fill<T>(T[] array, T value)`
 - `System.Array.Fill<T>(T[] array, T value, System.Int32 startIndex, System.Int32 count)`
 - `System.ArraySegment<T>.CopyTo(System.ArraySegment<T> destination)`

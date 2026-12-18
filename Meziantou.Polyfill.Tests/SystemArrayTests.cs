@@ -171,4 +171,62 @@ public sealed class SystemArrayTests
 
         Assert.Equal(new[] { 1, 2, 3 }, values);
     }
+
+    [Fact]
+    public void Clear_AllElements()
+    {
+        var values = new[] { 1, 2, 3, 4 };
+        Array.Clear(values);
+
+        Assert.Equal(new[] { 0, 0, 0, 0 }, values);
+    }
+
+    [Fact]
+    public void Clear_ReferenceTypes()
+    {
+        var values = new[] { "a", "b" };
+        Array.Clear(values);
+
+        Assert.Equal(new string?[] { null, null }, values);
+    }
+
+    [Fact]
+    public void Clear_Empty()
+    {
+        var values = Array.Empty<int>();
+        Array.Clear(values);
+
+        Assert.Empty(values);
+    }
+
+    [Fact]
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "CA1814:Prefer jagged arrays over multidimensional", Justification = "Testing multidimensional arrays")]
+    public void Clear_MultiDimensional()
+    {
+        var values = new int[,] { { 1, 2 }, { 3, 4 } };
+        Array.Clear(values);
+
+        Assert.Equal(new int[,] { { 0, 0 }, { 0, 0 } }, values);
+    }
+
+    [Fact]
+    public void Clear_NonZeroLowerBound()
+    {
+        var values = Array.CreateInstance(typeof(int), [3], [5]);
+        values.SetValue(1, 5);
+        values.SetValue(2, 6);
+        values.SetValue(3, 7);
+
+        Array.Clear(values);
+
+        Assert.Equal(0, values.GetValue(5));
+        Assert.Equal(0, values.GetValue(6));
+        Assert.Equal(0, values.GetValue(7));
+    }
+
+    [Fact]
+    public void Clear_NullArray_Throws()
+    {
+        Assert.Throws<ArgumentNullException>(() => Array.Clear(null!));
+    }
 }
