@@ -20,10 +20,11 @@ static partial class PolyfillExtensions
             if (list.Capacity < list.Count + source.Length)
             {
                 list.Capacity = list.Count + source.Length;
-                foreach (var item in source)
-                {
-                    list.Add(item);
-                }
+            }
+
+            foreach (var item in source)
+            {
+                list.Add(item);
             }
         }
     }

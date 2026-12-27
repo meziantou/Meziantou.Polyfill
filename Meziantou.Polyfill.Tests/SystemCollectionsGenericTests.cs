@@ -146,10 +146,13 @@ public class SystemCollectionsGenericTests
         Assert.Equal(2, value);
     }
 
-    [Fact]
-    public void List_AddRange_ReadOnlySpan()
+    [Theory]
+    [InlineData(2)]
+    [InlineData(5)]
+    [InlineData(8)]
+    public void List_AddRange_ReadOnlySpan(int capacity)
     {
-        var list = new List<int> { 1, 2 };
+        var list = new List<int>(capacity) { 1, 2 };
         list.AddRange((ReadOnlySpan<int>)[3, 4, 5]);
         Assert.Equal([1, 2, 3, 4, 5], list);
     }
