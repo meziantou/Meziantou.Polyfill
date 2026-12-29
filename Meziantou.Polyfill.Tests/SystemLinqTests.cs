@@ -244,6 +244,26 @@ public class SystemLinqTests
     }
 
     [Fact]
+    public void IEnumerable_FirstOrDefault_DefaultValue()
+    {
+        Assert.Equal(1, new[] { 1, 2 }.FirstOrDefault(42));
+        Assert.Equal(1, Enumerable.Range(1, 2).FirstOrDefault(42));
+        Assert.Equal(42, Array.Empty<int>().FirstOrDefault(42));
+        Assert.Null(new string?[] { null, "a" }.FirstOrDefault("default"));
+        Assert.Throws<ArgumentNullException>(() => ((IEnumerable<int>)null!).FirstOrDefault(42));
+    }
+
+    [Fact]
+    public void IEnumerable_FirstOrDefault_Predicate_DefaultValue()
+    {
+        Assert.Equal(2, new[] { 1, 2, 3 }.FirstOrDefault(i => i > 1, 42));
+        Assert.Equal(42, new[] { 1, 2, 3 }.FirstOrDefault(i => i > 3, 42));
+        Assert.Equal(42, Array.Empty<int>().FirstOrDefault(i => true, 42));
+        Assert.Throws<ArgumentNullException>(() => ((IEnumerable<int>)null!).FirstOrDefault(i => true, 42));
+        Assert.Throws<ArgumentNullException>(() => new[] { 1 }.FirstOrDefault((Func<int, bool>)null!, 42));
+    }
+
+    [Fact]
     public void IEnumerable_UnionBy()
     {
         IEnumerable<int> a = [1, 2, 3];
